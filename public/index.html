@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кабинет сотрудника склада — Формирование заказов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div>
+        <h1>Личный кабинет сотрудника склада</h1>
+        <p class="subtitle">Формирование заказов, контроль остатков и отгрузка по датам</p>
+      </div>
+      <div class="date-controls">
+        <div class="current-date-box">
+          <span>Текущая дата:</span>
+          <strong id="current-date-display">Загрузка...</strong>
+        </div>
+        <button id="next-day-btn" class="btn-primary">Следующий день →</button>
+      </div>
+    </header>
+
+    <div id="message-box" class="message-box hidden"></div>
+
+    <main class="workspace">
+      <!-- Левая колонка: Номенклатура склада -->
+      <section class="panel stock-panel">
+        <div class="panel-header">
+          <h2>Номенклатура склада</h2>
+          <span class="badge-muted" id="products-count">0 поз.</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Товар</th>
+                <th>Ед.</th>
+                <th>Склад</th>
+                <th>Резерв</th>
+                <th>Доступно</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Правая колонка: Общая панель добавления + Активные заказы -->
+      <section class="panel orders-panel">
+        <div class="panel-header">
+          <h2>Активные заказы (<span id="orders-count">0</span>)</h2>
+          <button id="open-create-order-btn" class="btn-primary" type="button">+ Новый заказ</button>
+        </div>
+
+        <!-- Единая панель добавления позиции в выбранный заказ -->
+        <div class="global-add-bar">
+          <div class="selected-order-status">
+            <span>Выбран заказ:</span>
+            <strong id="selected-order-label">не выбран</strong>
+          </div>
+          <form id="global-add-item-form" class="global-item-form">
+            <select id="global-product-select" required></select>
+            <input type="number" id="global-qty-input" min="1" step="1" value="1" required>
+            <button type="submit" id="global-add-btn" class="btn-primary">+ Добавить в заказ</button>
+          </form>
+        </div>
+
+        <div class="orders-scroll">
+          <div id="orders-container" class="orders-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Встроенное модальное окно на странице -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 id="modal-title">Окно</h3>
+        <button id="modal-close-btn" class="modal-close" type="button">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

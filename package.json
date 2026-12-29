@@ -1,0 +1,16 @@
+{
+  "name": "warehouse-manager",
+  "version": "1.0.0",
+  "description": "Личный кабинет сотрудника склада для формирования заказов",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "migrate": "node db/migrate.js",
+    "seed": "node db/seed.js",
+    "db:reset": "node db/reset.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "sqlite3": "^5.1.7"
+  }
+}
